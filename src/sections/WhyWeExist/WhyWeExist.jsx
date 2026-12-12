@@ -14,7 +14,7 @@ export default function WhyWeExist() {
             className="h-[680px] w-full rounded-[32px] object-cover shadow-card max-[768px]:h-[500px]"
           />
 
-          <figure className="absolute -bottom-8 -right-8 m-0 w-[270px] rounded-3xl bg-rose-light p-8 text-white shadow-[0_20px_25px_-5px_rgba(185,2,53,0.15)] max-[992px]:bottom-4 max-[992px]:right-4 max-[768px]:relative max-[768px]:inset-auto max-[768px]:mt-6 max-[768px]:w-full">
+          <figure className="absolute -bottom-8 -right-8 m-0 w-[270px] rounded-3xl bg-rose-deep p-8 text-white shadow-[0_20px_25px_-5px_rgba(185,2,53,0.15)] max-[992px]:bottom-4 max-[992px]:right-4 max-[768px]:relative max-[768px]:inset-auto max-[768px]:mt-6 max-[768px]:w-full">
             <blockquote className="m-0 mb-4 text-[16px] italic leading-normal">
               &ldquo;It wasn&apos;t just a snack, it was the centerpiece of the whole conversation.&rdquo;
             </blockquote>

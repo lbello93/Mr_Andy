@@ -180,7 +180,7 @@ export default function ComparisonTable() {
 
         {/* Table */}
         <div
-          className="w-full rounded-[24px] border border-[#eee0e4] bg-white shadow-[0_30px_70px_-35px_rgba(112,42,65,0.28)] max-[650px]:overflow-x-auto max-[650px]:rounded-[16px] max-[650px]:[-webkit-overflow-scrolling:touch]"
+          className="relative w-full rounded-[24px] border border-[#eee0e4] bg-white shadow-[0_30px_70px_-35px_rgba(112,42,65,0.28)] max-[650px]:overflow-x-auto max-[650px]:rounded-[16px] max-[650px]:[-webkit-overflow-scrolling:touch]"
           role="region"
           aria-label="Package comparison"
           tabIndex={0}
@@ -332,7 +332,7 @@ export default function ComparisonTable() {
                       <button
                         type="button"
                         onClick={() => handleSelect(pkg.title)}
-                        aria-label={`Book ${pkg.title}`}
+                        aria-label={`Book now: ${pkg.title}`}
                         className={`inline-flex w-full max-w-[190px] items-center justify-center gap-2 rounded-full text-[13px] font-semibold uppercase tracking-[0.1em] transition-all duration-200 ${
                           pkg.featured
                             ? "bg-[linear-gradient(180deg,#e0174f,#b90b3d)] text-white shadow-[0_10px_22px_-8px_rgba(185,2,53,0.6)] hover:brightness-110"

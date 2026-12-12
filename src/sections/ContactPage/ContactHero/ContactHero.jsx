@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import Button from "../../../components/Button/Button";
@@ -64,6 +64,22 @@ export default function ContactHero() {
     : "";
 
   const [step, setStep] = useState(1);
+  const stepRef = useRef(null);
+  const firstStep = useRef(true);
+
+  // ADA (WCAG 2.4.3 / 4.1.3): when the step changes, move focus to the new
+  // question so keyboard and screen-reader users know the content changed
+  useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
+    const heading = stepRef.current?.querySelector("h1");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: false });
+    }
+  }, [step]);
   const [status, setStatus] = useState("idle");
 
   const [formData, setFormData] = useState({
@@ -111,6 +127,7 @@ export default function ContactHero() {
         <div className="flex flex-col gap-10">
           <ProgressBar step={step} totalSteps={TOTAL_STEPS} />
 
+          <div ref={stepRef} className="flex flex-col gap-10 [&_h1]:outline-none">
           {step === 1 && (
             <>
               <div className="mb-10">
@@ -169,6 +186,7 @@ export default function ContactHero() {
           {step === 6 && (
             <Step5 formData={formData} setFormData={setFormData} />
           )}
+          </div>
 
           <div className="mt-5 flex items-center gap-[18px] max-[768px]:flex-col">
             {step > 1 && (
@@ -203,11 +221,7 @@ export default function ContactHero() {
         <div className="flex items-center justify-center max-[1200px]:order-[-1]">
           <img
             src={getCurrentImage()}
-            alt={
-              formData.occasion
-                ? `${formData.occasion} illustration`
-                : "Contact illustration"
-            }
+            alt=""
             className="block w-full max-w-[760px] object-contain max-[1200px]:max-w-[520px]"
           />
         </div>

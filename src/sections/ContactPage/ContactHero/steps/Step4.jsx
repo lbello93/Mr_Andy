@@ -17,7 +17,7 @@ export default function Step4({ formData, setFormData }) {
           placeholder="Describe moods, colors or any specific requests"
           value={formData.vision || ""}
           onChange={(e) => setFormData((prev) => ({ ...prev, vision: e.target.value }))}
-          className="min-h-[126px] w-full resize-none rounded-xl border-2 border-line bg-white p-6 text-[16px] leading-6 text-ink shadow-soft outline-none transition-all duration-[250ms] placeholder:text-[#7a7a7a] hover:border-rose-light focus:border-rose-light focus:shadow-[0_0_0_4px_rgba(235,67,109,0.12)]"
+          className="min-h-[126px] w-full resize-none rounded-xl border-2 border-line bg-white p-6 text-[16px] leading-6 text-ink shadow-soft outline-none transition-all duration-[250ms] placeholder:text-[#6b6b6b] hover:border-rose-light focus:border-rose-light focus:shadow-[0_0_0_4px_rgba(235,67,109,0.12)]"
         />
       </div>
     </>

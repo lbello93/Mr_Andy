@@ -10,7 +10,7 @@ export default function PackagesHero() {
           Experiences Designed
           <br />
           Around Your{" "}
-          <span className="font-semibold italic text-rose-light">Celebration</span>
+          <span className="font-semibold italic text-rose-deep">Celebration</span>
         </h1>
 
         <p className="max-w-[670px] text-[18px] leading-[1.6] text-muted max-[768px]:text-[16px]">

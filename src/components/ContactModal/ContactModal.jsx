@@ -8,6 +8,7 @@ import {
   MapPin,
   ArrowRight,
 } from "lucide-react";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbx8E08a6o2H7VIJ56DVgmxBh8zJq9kLzgDSU4UUVoxkSZ4heoz56PX47vekDlXbK2kglQ/exec";
@@ -53,7 +54,7 @@ const CONTACT_INFO = [
 ];
 
 const inputClass =
-  "flex h-[49px] w-full items-center rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 pl-[50px] text-[16px] leading-5 text-[#171717] outline-none transition-colors placeholder:text-[#9CA3AF] hover:border-[#CB0C4D] focus:border-[#CB0C4D]";
+  "flex h-[49px] w-full items-center rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 pl-[50px] text-[16px] leading-5 text-[#171717] outline-none transition-colors placeholder:text-[#6B7280] hover:border-[#CB0C4D] focus:border-[#CB0C4D]";
 
 export default function ContactModal({
   open,
@@ -64,6 +65,10 @@ export default function ContactModal({
   const [status, setStatus] = useState("idle");
   const firstInputRef = useRef(null);
   const formRef = useRef(null);
+  const dialogRef = useRef(null);
+
+  // ADA (WCAG 2.4.3): keep Tab inside the pop-up, return focus to the opener on close
+  useFocusTrap(dialogRef, open && !inline, firstInputRef);
 
   // Unique id prefix so the inline form and the navbar popup never clash
   const idPrefix = inline ? "inline" : "modal";
@@ -71,7 +76,6 @@ export default function ContactModal({
   useEffect(() => {
     if (!open || inline) return;
     setStatus("idle");
-    requestAnimationFrame(() => firstInputRef.current?.focus());
 
     const onKey = (e) => {
       if (e.key === "Escape") onClose?.();
@@ -132,7 +136,7 @@ export default function ContactModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-6 top-6 z-[2] flex size-8 items-center justify-center rounded-full text-[#9CA3AF] transition-colors hover:bg-gray-100 hover:text-ink"
+          className="absolute right-6 top-6 z-[2] flex size-8 items-center justify-center rounded-full text-[#6B7280] transition-colors hover:bg-gray-100 hover:text-ink"
           aria-label="Close"
         >
           <X size={20} strokeWidth={1.83} />
@@ -211,7 +215,7 @@ export default function ContactModal({
                 rows={3}
                 maxLength={5000}
                 required
-                className="min-h-[106px] w-full resize-y rounded-2xl border border-[#E5E7EB] bg-white px-4 pb-5 pl-[50px] pt-3 text-[16px] leading-6 text-[#171717] outline-none transition-colors placeholder:text-[#9CA3AF] hover:border-[#CB0C4D] focus:border-[#CB0C4D]"
+                className="min-h-[106px] w-full resize-y rounded-2xl border border-[#E5E7EB] bg-white px-4 pb-5 pl-[50px] pt-3 text-[16px] leading-6 text-[#171717] outline-none transition-colors placeholder:text-[#6B7280] hover:border-[#CB0C4D] focus:border-[#CB0C4D]"
                 onChange={clearStatus}
               />
             </div>
@@ -308,9 +312,11 @@ export default function ContactModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Contact us"
+      tabIndex={-1}
     >
       {card}
     </div>

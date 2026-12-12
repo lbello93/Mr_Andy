@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Container from "../Container";
@@ -6,6 +6,7 @@ import { navLinks } from "../../data/navLinks";
 import useLockBodyScroll from "../../hooks/useLockBodyScroll";
 import { scrollToId } from "../../hooks/useScrollToHash";
 import ContactModal from "../ContactModal/ContactModal";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,7 +14,11 @@ const Navbar = () => {
   const closeModal = useCallback(() => setModalOpen(false), []);
   const location = useLocation();
 
+  const drawerRef = useRef(null);
+
   useLockBodyScroll(isOpen);
+  // ADA (WCAG 2.4.3): keep focus inside the open mobile menu, return it to the menu button on close
+  useFocusTrap(drawerRef, isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -56,7 +61,7 @@ const Navbar = () => {
                   <Link
                     to={link.href}
                     onClick={(event) => handleNavClick(event, link.href)}
-                    className="text-sm uppercase tracking-wider text-ink transition-colors duration-300 hover:text-brand"
+                    className="inline-block py-2 text-sm uppercase tracking-wider text-ink transition-colors duration-300 hover:text-brand"
                   >
                     {link.title}
                   </Link>
@@ -77,7 +82,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
-              className="p-2 text-ink transition-colors hover:text-brand focus:outline-none lg:hidden"
+              className="p-2 text-ink transition-colors hover:text-brand lg:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -99,6 +104,10 @@ const Navbar = () => {
         {/* Mobile drawer */}
         <div
           id="mobile-navigation"
+          ref={drawerRef}
+          role="dialog"
+          aria-modal={isOpen ? "true" : undefined}
+          aria-label="Menu"
           className={`fixed right-0 top-0 z-50 flex h-full w-[280px] flex-col justify-between bg-white p-6 shadow-2xl transition-[transform,visibility] duration-300 ease-in-out lg:hidden ${
             isOpen ? "visible translate-x-0" : "invisible translate-x-full"
           }`}
@@ -110,7 +119,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-2 text-ink transition-colors hover:text-brand focus:outline-none"
+                className="p-2 text-ink transition-colors hover:text-brand"
                 aria-label="Close menu"
               >
                 <X size={24} />

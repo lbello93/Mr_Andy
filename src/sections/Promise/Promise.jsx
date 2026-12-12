@@ -4,7 +4,7 @@ export default function OurPromise() {
   return (
     <section
       aria-labelledby="promise-title"
-      className="flex min-h-[618px] w-full flex-col items-center bg-rose-light px-6 py-24 max-[800px]:min-h-0 max-[800px]:px-8 max-[800px]:py-[90px] max-[600px]:px-6 max-[600px]:py-[75px] max-[400px]:px-5 max-[400px]:py-[65px]"
+      className="flex min-h-[618px] w-full flex-col items-center bg-rose-deep px-6 py-24 max-[800px]:min-h-0 max-[800px]:px-8 max-[800px]:py-[90px] max-[600px]:px-6 max-[600px]:py-[75px] max-[400px]:px-5 max-[400px]:py-[65px]"
     >
       <div className="flex w-full max-w-[768px] flex-col items-center gap-[31px] max-[800px]:max-w-[700px] max-[600px]:gap-[26px] max-[400px]:gap-[23px]">
         <Heart

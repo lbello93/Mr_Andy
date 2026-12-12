@@ -46,7 +46,7 @@ export default function EventHero() {
           <div className="flex w-full max-w-[504px] gap-4 pt-4 max-[600px]:max-w-none max-[600px]:flex-col max-[600px]:gap-3 max-[600px]:pt-0">
             <Link
               to="/contact"
-              className={`${btn} w-[254.08px] bg-[linear-gradient(180deg,#dd2a4b_0%,#eb436d_100%)] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_8px_20px_rgba(185,2,53,0.15)]`}
+              className={`${btn} w-[254.08px] bg-[linear-gradient(180deg,#dd2a4b_0%,#c8264f_100%)] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_8px_20px_rgba(185,2,53,0.15)]`}
             >
               Book Your Event
             </Link>

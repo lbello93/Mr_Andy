@@ -15,7 +15,7 @@ function validate({ name = "", email = "", phone = "" }) {
 }
 
 const field =
-  "h-[75px] w-full rounded-xl border-2 border-line bg-white p-6 text-[16px] text-ink shadow-soft outline-none transition-all duration-[250ms] placeholder:text-[#8c7b7c] hover:border-rose focus:border-brand focus:shadow-[0_20px_20px_-5px_rgba(185,2,53,0.08),0_0_0_4px_rgba(185,2,53,0.12)] max-[768px]:h-[68px] max-[768px]:p-5 max-[768px]:text-[15px]";
+  "h-[75px] w-full rounded-xl border-2 border-line bg-white p-6 text-[16px] text-ink shadow-soft outline-none transition-all duration-[250ms] placeholder:text-[#6b6b6b] hover:border-rose focus:border-brand focus:shadow-[0_20px_20px_-5px_rgba(185,2,53,0.08),0_0_0_4px_rgba(185,2,53,0.12)] max-[768px]:h-[68px] max-[768px]:p-5 max-[768px]:text-[15px]";
 
 const fieldError = "!border-brand !shadow-[0_20px_20px_-5px_rgba(185,2,53,0.08),0_0_0_4px_rgba(185,2,53,0.12)]";
 
@@ -28,9 +28,9 @@ export default function Step5({ formData, setFormData }) {
   const onBlur = (f) => setTouched((prev) => ({ ...prev, [f]: true }));
 
   const FIELDS = [
-    { key: "name", type: "text", placeholder: "Full Name", autoComplete: "name" },
-    { key: "email", type: "email", placeholder: "Email Address", autoComplete: "email" },
-    { key: "phone", type: "tel", placeholder: "Phone Number", autoComplete: "tel" },
+    { key: "name", type: "text", label: "Full Name", autoComplete: "name" },
+    { key: "email", type: "email", label: "Email Address", autoComplete: "email" },
+    { key: "phone", type: "tel", label: "Phone Number", autoComplete: "tel" },
   ];
 
   return (
@@ -44,18 +44,28 @@ export default function Step5({ formData, setFormData }) {
       <div className="mt-10 flex w-full flex-col gap-4 max-[768px]:gap-3.5">
         {FIELDS.map((f) => (
           <div key={f.key} className="flex flex-col gap-1.5">
+            {/* ADA (WCAG 1.3.1 / 3.3.2): a real label, not just a placeholder */}
+            <label htmlFor={`wizard-${f.key}`} className="sr-only">
+              {f.label}
+            </label>
             <input
+              id={`wizard-${f.key}`}
               type={f.type}
-              placeholder={f.placeholder}
+              placeholder={f.label}
               autoComplete={f.autoComplete}
+              required
+              aria-required="true"
               aria-invalid={show(f.key) ? "true" : undefined}
+              aria-describedby={show(f.key) ? `wizard-${f.key}-error` : undefined}
               value={formData[f.key] || ""}
               onChange={(e) => onChange(f.key, e.target.value)}
               onBlur={() => onBlur(f.key)}
               className={`${field} ${show(f.key) ? fieldError : ""}`}
             />
             {show(f.key) && (
-              <span className="pl-1 text-[13px] font-medium text-brand">{errors[f.key]}</span>
+              <span id={`wizard-${f.key}-error`} className="pl-1 text-[13px] font-medium text-brand">
+                {errors[f.key]}
+              </span>
             )}
           </div>
         ))}

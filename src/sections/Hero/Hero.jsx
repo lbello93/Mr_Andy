@@ -13,7 +13,7 @@ const Hero = () => {
 
             {/* Heading */}
 
-            <h1 className="mt-8 font-serif text-6xl leading-tight">
+            <h1 className="mt-8 font-serif text-6xl leading-tight max-[480px]:text-5xl max-[360px]:text-[40px]">
               The
               <span className="text-rose italic"> Sweetest</span>
               <br />

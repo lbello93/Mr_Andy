@@ -88,6 +88,7 @@ export default function PackageCard({
         <button
           type="button"
           onClick={() => onSelect?.(title)}
+          aria-label={`Book now: ${title}`}
           className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-semibold uppercase tracking-[0.1em] transition-all duration-200 min-[1025px]:h-[clamp(40px,5.5vh,48px)] ${
             popular
               ? "bg-gradient-to-b from-[#e0174f] to-brand text-white shadow-[0_12px_24px_-8px_rgba(185,2,53,0.6)] hover:brightness-110"

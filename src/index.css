@@ -9,7 +9,9 @@
   --color-brand: #b90235;
   --color-brand-dark: #920027;
   --color-rose: #dd2a4b;
-  --color-rose-light: #eb436d;
+  --color-rose-light: #eb436d; /* decorative only (borders, hovers): 3.78:1 with white */
+  /* ADA: pink for any background behind white text. 5.46:1 with white (WCAG 1.4.3) */
+  --color-rose-deep: #c8264f;
   --color-blush: #fff5f7;
   --color-page: #fcf9f8;
   --color-surface: #f6f3f2;

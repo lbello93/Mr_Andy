@@ -52,7 +52,7 @@ const CONTACT_INFO = [
 ];
 
 const inputClass =
-  "flex h-[49px] w-full items-center rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 pl-[50px] text-[16px] leading-5 text-[#171717] outline-none transition-colors placeholder:text-[#9CA3AF] hover:border-[#CB0C4D] focus:border-[#CB0C4D]";
+  "flex h-[49px] w-full items-center rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 pl-[50px] text-[16px] leading-5 text-[#171717] outline-none transition-colors placeholder:text-[#6B7280] hover:border-[#CB0C4D] focus:border-[#CB0C4D]";
 
 export default function ContactSection({ selectedPackage = "" }) {
   const [status, setStatus] = useState("idle");
@@ -168,7 +168,7 @@ export default function ContactSection({ selectedPackage = "" }) {
                   rows={3}
                   maxLength={5000}
                   required
-                  className="min-h-[106px] w-full resize-y rounded-2xl border border-[#E5E7EB] bg-white px-4 pb-5 pl-[50px] pt-3 text-[16px] leading-6 text-[#171717] outline-none transition-colors placeholder:text-[#9CA3AF] hover:border-[#CB0C4D] focus:border-[#CB0C4D]"
+                  className="min-h-[106px] w-full resize-y rounded-2xl border border-[#E5E7EB] bg-white px-4 pb-5 pl-[50px] pt-3 text-[16px] leading-6 text-[#171717] outline-none transition-colors placeholder:text-[#6B7280] hover:border-[#CB0C4D] focus:border-[#CB0C4D]"
                   onChange={clearStatus}
                 />
               </div>

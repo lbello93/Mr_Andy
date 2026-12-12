@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import useFocusTrap from "../../hooks/useFocusTrap";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -187,6 +188,9 @@ function MarqueeRow({ items, direction = 1, paused, onOpen }) {
 
 function Lightbox({ images, index, onClose, onNav }) {
   const touchX = useRef(null);
+  const dialogRef = useRef(null);
+  // ADA (WCAG 2.4.3): keep focus inside the viewer and return it to the photo on close
+  useFocusTrap(dialogRef, true);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -209,6 +213,8 @@ function Lightbox({ images, index, onClose, onNav }) {
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Photo viewer"
