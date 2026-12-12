@@ -4,9 +4,9 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 // Prices in cents. The server is the only source of truth for prices.
 const PACKAGES = {
-  "sweet-start": { name: "Sweet Start", amount: 34999 },
-  "signature-celebration": { name: "Signature Celebration", amount: 44999 },
-  "grand-experience": { name: "Grand Experience", amount: 56999 },
+  "sweet-start": { name: "Sweet Start", amount: 29900 },
+  "signature-celebration": { name: "Signature Celebration", amount: 39900 },
+  "grand-experience": { name: "Grand Experience", amount: 59900 },
 };
 
 // "deposit" or "full"

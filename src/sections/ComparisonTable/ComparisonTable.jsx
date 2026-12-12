@@ -20,16 +20,16 @@ import ContactModal from "../../components/ContactModal/ContactModal";
 /* ---------------- Data ---------------- */
 
 const packages = [
-  { id: "sweet", title: "Sweet Start", price: "$349.99", icon: BadgeCheck },
+  { id: "sweet", title: "Sweet Start", price: "$299", icon: BadgeCheck },
   {
     id: "signature",
     title: "Signature Celebration",
-    price: "$449.99",
+    price: "$399",
     icon: Star,
     featured: true,
     badge: "Most Popular",
   },
-  { id: "grand", title: "Grand Experience", price: "$569.99", icon: Gem },
+  { id: "grand", title: "Grand Experience", price: "$599", icon: Gem },
 ];
 
 // true = included, null = not included, string = description

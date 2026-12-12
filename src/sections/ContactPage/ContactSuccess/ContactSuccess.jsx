@@ -25,7 +25,7 @@ export default function ContactSuccess() {
             <br />
             received your
             <br />
-            enquiry.
+            inquiry.
           </h1>
 
           <p className="mx-auto max-w-[512px] text-[18px] leading-[29px] text-muted max-[768px]:text-[16px] max-[768px]:leading-7">

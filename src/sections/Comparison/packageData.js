@@ -1,7 +1,7 @@
 export const packages = [
   {
     title: "Sweet Start",
-    price: "$349.99",
+    price: "$299",
     subtitle: "A sweet touch for life's special moments.",
     // used by the home page cards
     description: "Perfect for intimate celebrations and small gatherings.",
@@ -18,7 +18,7 @@ export const packages = [
   },
   {
     title: "Signature Celebration",
-    price: "$449.99",
+    price: "$399",
     subtitle:
       "An elevated candy experience, styled to make every celebration memorable.",
     description: "Our most popular experience, curated for standard events.",
@@ -39,7 +39,7 @@ export const packages = [
   },
   {
     title: "Grand Experience",
-    price: "$569.99",
+    price: "$599",
     subtitle:
       "A show-stopping candy experience, custom-designed to leave a lasting impression.",
     description:
