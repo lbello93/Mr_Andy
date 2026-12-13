@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 
 /* ---------------- Config ---------------- */
 
-const EVENT_PHOTO_COUNT = 17;
+const EVENT_PHOTO_COUNT = 25;
 const SPEED = 35; // px per second, lower = slower
 
 // Edit these captions freely, or give each photo its own (see notes below)

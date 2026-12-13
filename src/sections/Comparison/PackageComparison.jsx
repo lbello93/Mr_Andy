@@ -13,11 +13,15 @@ const BOOK_ROUTE = "/contact";
 export default function PackageComparison() {
   const navigate = useNavigate();
 
+  // Features every package shares are shown once, above the cards
+  const label = (f) => (typeof f === "string" ? f : f.text);
   const common = useMemo(
     () =>
-      (packages[0]?.features || []).filter((f) =>
-        packages.every((p) => (p.features || []).includes(f)),
-      ),
+      (packages[0]?.features || [])
+        .map(label)
+        .filter((t) =>
+          packages.every((p) => (p.features || []).some((f) => label(f) === t)),
+        ),
     [],
   );
 
@@ -31,8 +35,15 @@ export default function PackageComparison() {
   return (
     <section
       style={{ "--header-h": HEADER_HEIGHT }}
-      className="flex flex-col justify-center bg-page py-16 min-[1025px]:min-h-[calc(100svh-var(--header-h))] min-[1025px]:py-[clamp(20px,4vh,48px)]"
+      className="flex flex-col bg-page pt-8 pb-16"
     >
+      {/* Section header */}
+      <header className="mx-auto mb-12 max-w-[720px] px-6 text-center min-[1025px]:mb-[clamp(24px,4.5vh,52px)]">
+        <h2 className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.15] tracking-tight text-ink">
+          Choose Your Experience
+        </h2>
+      </header>
+
       {/* Included in every package */}
       {common.length > 0 && (
         <div className="mx-auto mb-10 flex max-w-[1152px] flex-wrap items-center justify-center gap-x-4 gap-y-2.5 px-6 min-[1025px]:mb-[clamp(16px,3.5vh,40px)]">
@@ -62,7 +73,7 @@ export default function PackageComparison() {
           <PackageCard
             key={pkg.title}
             {...pkg}
-            features={(pkg.features || []).filter((f) => !common.includes(f))}
+            features={(pkg.features || []).filter((f) => !common.includes(label(f)))}
             onSelect={handleSelect}
           />
         ))}

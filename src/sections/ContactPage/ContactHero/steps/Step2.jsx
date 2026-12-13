@@ -1,6 +1,6 @@
 import GuestCard from "../../../../components/GuestCard/GuestCard";
 
-const guestOptions = ["Less Than 25", "25-50 Guests", "50-100 Guests", "More than 100 Guests"];
+const guestOptions = ["Up to 50 guests", "50-75 guests", "75-100 guests", "100+ guests"];
 
 export default function Step2({ formData, setFormData, onSelect }) {
   return (

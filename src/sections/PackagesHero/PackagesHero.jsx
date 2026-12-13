@@ -1,11 +1,7 @@
 export default function PackagesHero() {
   return (
-    <section className="bg-page py-32 max-[768px]:py-24">
+    <section className="bg-page pt-32 pb-8 max-[768px]:pt-24 max-[768px]:pb-6">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-4 px-16 text-center max-[768px]:px-6">
-        <span className="text-[14px] font-bold uppercase tracking-[0.1em] text-brand">
-          Curated Luxury
-        </span>
-
         <h1 className="max-w-[900px] text-[72px] font-bold leading-[1.1] tracking-[-1.5px] text-ink max-[992px]:text-[56px] max-[768px]:text-[42px]">
           Experiences Designed
           <br />

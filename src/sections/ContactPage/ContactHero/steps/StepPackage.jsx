@@ -1,5 +1,5 @@
 import { Check, Sparkles, HelpCircle } from "lucide-react";
-import { packages } from "../../../../data/packageData";
+import { packages } from "../../../Comparison/packageData";
 
 export const NOT_SURE = "Not sure yet";
 
@@ -78,7 +78,7 @@ export default function StepPackage({ formData, setFormData, onSelect }) {
                   )}
                 </span>
                 <span className="mt-0.5 block text-[13px] leading-[1.45] text-muted">
-                  {pkg.subtitle}
+                  {pkg.description}
                 </span>
               </span>
 

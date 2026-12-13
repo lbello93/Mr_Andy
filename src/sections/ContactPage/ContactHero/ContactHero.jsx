@@ -12,7 +12,7 @@ import StepPackage from "./steps/StepPackage";
 
 import { stepImages } from "./images";
 import { occasions } from "./data";
-import { packages } from "../../../data/packageData";
+import { packages } from "../../Comparison/packageData";
 import { submitInquiry } from "../../../lib/submitInquiry";
 
 const TOTAL_STEPS = 6;
@@ -23,10 +23,7 @@ const TOTAL_STEPS = 6;
 // Reuse existing illustrations for the shifted steps
 const IMAGE_STEP = { 5: 4, 6: 5 };
 
-const getTodayLocal = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+import { getMinEventDate } from "./eventDate";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -37,7 +34,13 @@ function isStepValid(step, d) {
     case 2:
       return Boolean(d.guests);
     case 3:
-      return Boolean(d.date) && d.date >= getTodayLocal();
+      return (
+        Boolean(d.date) &&
+        d.date >= getMinEventDate() &&
+        Boolean(d.time) &&
+        /^\d{5}$/.test(d.zip || "") &&
+        Boolean(d.setting)
+      );
     case 4:
       return Boolean(d.vision?.trim());
     case 5:
@@ -86,6 +89,9 @@ export default function ContactHero() {
     occasion: "",
     guests: "",
     date: "",
+    time: "",
+    zip: "",
+    setting: "",
     vision: "",
     package: initialPackage,
     name: "",

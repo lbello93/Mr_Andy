@@ -6,89 +6,116 @@ import {
   BadgeCheck,
   Star,
   Gem,
+  Users,
+  Clock,
   Candy,
   Lollipop,
+  ShoppingBag,
   Sparkles,
   Palette,
   Signpost,
   Building2,
-  UserRound,
   Truck,
+  PackageCheck,
 } from "lucide-react";
 import ContactModal from "../../components/ContactModal/ContactModal";
 
 /* ---------------- Data ---------------- */
 
 const packages = [
-  { id: "sweet", title: "Sweet Start", price: "$299", icon: BadgeCheck },
+  { id: "sweet", title: "Sweet Start", price: "$399", icon: BadgeCheck },
   {
     id: "signature",
     title: "Signature Celebration",
-    price: "$399",
+    price: "$499",
     icon: Star,
     featured: true,
     badge: "Most Popular",
   },
-  { id: "grand", title: "Grand Experience", price: "$599", icon: Gem },
+  { id: "grand", title: "Grand Experience", price: "$649", icon: Gem },
 ];
 
-// true = included, null = not included, string = description
+// Cell values: true = included (tick), null = not included (dash),
+// "text" = description, { text, check: true } = description with a tick
+const ok = (text) => ({ text, check: true });
+
 const rows = [
+  {
+    feature: "Guest Capacity",
+    icon: Users,
+    sweet: "Up to 50 guests",
+    signature: "Up to 75 guests",
+    grand: "Up to 100 guests",
+  },
+  {
+    feature: "Event Duration",
+    icon: Clock,
+    sweet: "Up to 3 hours",
+    signature: "Up to 3 hours",
+    grand: "Up to 4 hours",
+  },
   {
     feature: "Candy Wall Display",
     icon: Candy,
-    sweet: true,
-    signature: true,
-    grand: true,
+    sweet: ok("6.5-ft Signature Candy Wall"),
+    signature: ok("6.5-ft Signature Candy Wall"),
+    grand: ok("6.5-ft Signature Candy Wall"),
   },
   {
     feature: "Candy Selection",
     icon: Lollipop,
-    sweet: "Curated Selection",
-    signature: "Enhanced Premium",
-    grand: "Extensive Luxury",
+    sweet: "6 dispensers (6 candy varieties)",
+    signature: "6 dispensers (8 candy varieties)",
+    grand: "8 dispensers (12 candy varieties)",
+  },
+  {
+    feature: "Take-Home Candy Bags",
+    icon: ShoppingBag,
+    sweet: "Single-color favor bags (up to 50)",
+    signature: "2-color themed bags (up to 75)",
+    grand: "3 custom colors branded bags (up to 100)",
   },
   {
     feature: "Setup & Styling",
     icon: Sparkles,
-    sweet: "Standard",
-    signature: "Professional & Decorative",
-    grand: "Premium & Bespoke",
+    sweet: "Cheerful setup & styling",
+    signature: "Decorative styling & themed accents",
+    grand: "Bespoke luxury styling tailored to theme",
   },
   {
-    feature: "Colour Scheme",
+    feature: "Color Theme",
     icon: Palette,
-    sweet: "Basic Coordination",
-    signature: "Coordinated Custom",
-    grand: "Fully Customized",
+    sweet: "Basic coordination (1-2 colors)",
+    signature: "Coordinated color theme",
+    grand: "Fully customized color theme",
   },
   {
     feature: "Event Signage",
     icon: Signpost,
     sweet: null,
-    signature: "Personalized",
-    grand: "Custom + Logo",
+    signature: "Personalized event signage",
+    grand: "Custom acrylic signage + logo",
   },
   {
     feature: "Corporate Branding",
     icon: Building2,
     sweet: null,
     signature: null,
-    grand: "Tailored Branding",
+    grand: "Full brand & logo integration",
   },
   {
-    feature: "Event-Day Support",
-    icon: UserRound,
-    sweet: true,
-    signature: true,
-    grand: true,
+    feature: "Delivery & Setup",
+    icon: Truck,
+    sweet: ok("Included (within 30 miles)"),
+    signature: ok("Included (within 30 miles)"),
+    grand: ok("Included (within 30 miles)"),
   },
   {
     feature: "Post-Event Collection",
-    icon: Truck,
-    sweet: true,
-    signature: true,
-    grand: true,
+    icon: PackageCheck,
+    sweet: ok("Teardown & pickup included"),
+    signature: ok("Teardown & pickup included"),
+    grand: ok("Teardown & pickup included"),
   },
 ];
 
@@ -131,6 +158,9 @@ function Value({ value, highlighted }) {
     );
   }
 
+  const text = typeof value === "object" ? value.text : value;
+  const check = typeof value === "object" && value.check;
+
   return (
     <span
       className={
@@ -139,7 +169,15 @@ function Value({ value, highlighted }) {
           : "font-medium text-[#49383d]"
       }
     >
-      {value}
+      {text}
+      {check && (
+        <Check
+          size={14}
+          strokeWidth={3}
+          className="ml-1 inline-block -translate-y-px align-middle text-[#c81046]"
+          aria-label="included"
+        />
+      )}
     </span>
   );
 }
@@ -172,6 +210,9 @@ export default function ComparisonTable() {
           >
             What&apos;s Included
           </h2>
+          <p className="text-[clamp(0.95rem,1.1vw,1.05rem)] text-[#78666b]">
+            Compare our packages and find the perfect fit for your event
+          </p>
 
           <p className="mt-3 hidden text-[12px] font-semibold uppercase tracking-[0.12em] text-[#c81046] max-[650px]:block">
             Swipe to compare →

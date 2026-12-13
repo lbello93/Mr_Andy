@@ -4,6 +4,7 @@ import {
   Cake,
   Baby,
   GraduationCap,
+  Sparkles,
 } from "lucide-react";
 
 export const occasions = [
@@ -31,5 +32,10 @@ export const occasions = [
     id: 5,
     title: "Graduation",
     icon: GraduationCap,
+  },
+  {
+    id: 6,
+    title: "Other",
+    icon: Sparkles,
   },
 ];

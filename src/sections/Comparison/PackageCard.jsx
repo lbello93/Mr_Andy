@@ -50,28 +50,44 @@ export default function PackageCard({
           )}
         </div>
 
-        <p className="text-[14px] italic leading-[1.5] text-muted">
-          {subtitle}
-        </p>
+        {subtitle && (
+          <p className="text-[14px] italic leading-[1.5] text-muted">
+            {subtitle}
+          </p>
+        )}
       </header>
 
       {/* Highlights */}
       <ul className="m-0 mb-5 flex list-none flex-col gap-3 p-0 min-[1025px]:mb-[clamp(12px,2.2vh,24px)] min-[1025px]:gap-[clamp(6px,1.2vh,12px)]">
-        {list.map((feature) => (
-          <li
-            key={feature}
-            className="flex items-start gap-3 text-[15px] leading-[1.4] text-ink"
-          >
-            <span
-              className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
-                popular ? "bg-brand text-white" : "bg-[#FCE7EF] text-brand"
-              }`}
+        {list.map((feature) => {
+          // A feature is either plain text (tick icon) or { icon, text }
+          const text = typeof feature === "string" ? feature : feature.text;
+          const Icon = typeof feature === "string" ? null : feature.icon;
+          return (
+            <li
+              key={text}
+              className="flex items-start gap-3 text-[15px] leading-[1.4] text-ink"
             >
-              <Check size={11} strokeWidth={3} aria-hidden="true" />
-            </span>
-            {feature}
-          </li>
-        ))}
+              {Icon ? (
+                <Icon
+                  size={18}
+                  strokeWidth={1.8}
+                  className="mt-px shrink-0 text-brand"
+                  aria-hidden="true"
+                />
+              ) : (
+                <span
+                  className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
+                    popular ? "bg-brand text-white" : "bg-[#FCE7EF] text-brand"
+                  }`}
+                >
+                  <Check size={11} strokeWidth={3} aria-hidden="true" />
+                </span>
+              )}
+              {text}
+            </li>
+          );
+        })}
       </ul>
 
       {/* Footer pinned to bottom */}
