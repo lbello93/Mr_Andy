@@ -5,7 +5,7 @@ const QUICK_LINKS = [
   { label: "Packages", to: "/packages" },
   { label: "Events", to: "/events" },
   { label: "About Us", to: "/about" },
-  { label: "Contact", to: "/contact" },
+  { label: "Book Now", to: "/contact" },
   { label: "Accessibility", to: "/accessibility" },
 ];
 
